@@ -1,0 +1,152 @@
+{
+  "Article 14": {
+    "title": "Equality Before Law",
+    "act": "Constitution of India",
+    "description": "Guarantees equality before the law and equal protection of the laws. Courts often use it to test arbitrariness, unfair classification, or unequal state action."
+  },
+  "Article 18": {
+    "title": "Abolition of Titles",
+    "act": "Constitution of India",
+    "description": "Prohibits the State from conferring titles other than military or academic distinctions, and restricts acceptance of titles from foreign states."
+  },
+  "Article 19": {
+    "title": "Freedoms Under Article 19",
+    "act": "Constitution of India",
+    "description": "Protects core freedoms such as speech, assembly, movement, association, residence, and profession, subject to constitutionally permitted restrictions."
+  },
+  "Article 21": {
+    "title": "Protection of Life and Personal Liberty",
+    "act": "Constitution of India",
+    "description": "No person can be deprived of life or personal liberty except according to procedure established by law. It is interpreted broadly to include fairness, dignity, and due process values."
+  },
+  "Article 32": {
+    "title": "Constitutional Remedies Before the Supreme Court",
+    "act": "Constitution of India",
+    "description": "Allows individuals to directly approach the Supreme Court for enforcement of fundamental rights through writ remedies."
+  },
+  "Article 136": {
+    "title": "Special Leave to Appeal",
+    "act": "Constitution of India",
+    "description": "Gives the Supreme Court discretionary power to grant special leave to appeal from judgments, decrees, or orders from courts and tribunals."
+  },
+  "Article 141": {
+    "title": "Law Declared by the Supreme Court",
+    "act": "Constitution of India",
+    "description": "Makes the law declared by the Supreme Court binding on all courts within India."
+  },
+  "Article 142": {
+    "title": "Complete Justice",
+    "act": "Constitution of India",
+    "description": "Empowers the Supreme Court to pass orders necessary for doing complete justice in matters before it."
+  },
+  "Article 226": {
+    "title": "Writ Jurisdiction of High Courts",
+    "act": "Constitution of India",
+    "description": "Allows High Courts to issue writs not only for enforcement of fundamental rights but also for other legal rights."
+  },
+  "Section 34 IPC": {
+    "title": "Acts Done by Several Persons in Furtherance of Common Intention",
+    "act": "Indian Penal Code",
+    "description": "Creates joint liability when multiple persons participate in a criminal act with a shared intention."
+  },
+  "Section 120B IPC": {
+    "title": "Criminal Conspiracy",
+    "act": "Indian Penal Code",
+    "description": "Punishes agreements between two or more persons to commit an illegal act or a legal act by illegal means."
+  },
+  "Section 302 IPC": {
+    "title": "Punishment for Murder",
+    "act": "Indian Penal Code",
+    "description": "Prescribes punishment for the offence of murder."
+  },
+  "Section 304B IPC": {
+    "title": "Dowry Death",
+    "act": "Indian Penal Code",
+    "description": "Deals with death of a woman caused by burns, bodily injury, or abnormal circumstances where dowry-related cruelty is shown soon before death."
+  },
+  "Section 307 IPC": {
+    "title": "Attempt to Murder",
+    "act": "Indian Penal Code",
+    "description": "Punishes acts done with the intention or knowledge that, if death were caused, would amount to murder."
+  },
+  "Section 376 IPC": {
+    "title": "Punishment for Rape",
+    "act": "Indian Penal Code",
+    "description": "Sets out punishment for rape and related aggravated situations."
+  },
+  "Section 420 IPC": {
+    "title": "Cheating and Dishonestly Inducing Delivery of Property",
+    "act": "Indian Penal Code",
+    "description": "Applies where deception leads a person to deliver property or alter a valuable security."
+  },
+  "Section 498A IPC": {
+    "title": "Cruelty by Husband or Relatives",
+    "act": "Indian Penal Code",
+    "description": "Addresses cruelty against a married woman by her husband or his relatives, including harassment linked to unlawful demands."
+  },
+  "Section 125 CrPC": {
+    "title": "Maintenance of Wives, Children and Parents",
+    "act": "Code of Criminal Procedure",
+    "description": "Provides a summary remedy for maintenance where a person with sufficient means neglects or refuses to maintain eligible dependants."
+  },
+  "Section 154 CrPC": {
+    "title": "Information in Cognizable Cases",
+    "act": "Code of Criminal Procedure",
+    "description": "Covers recording of information relating to cognizable offences, commonly associated with registration of an FIR."
+  },
+  "Section 156(3) CrPC": {
+    "title": "Magistrate's Power to Order Investigation",
+    "act": "Code of Criminal Procedure",
+    "description": "Allows a Magistrate empowered under the Code to direct police investigation in an appropriate case."
+  },
+  "Section 173 CrPC": {
+    "title": "Report of Police Officer on Completion of Investigation",
+    "act": "Code of Criminal Procedure",
+    "description": "Requires the investigating officer to submit the final report or charge sheet after completing investigation."
+  },
+  "Section 438 CrPC": {
+    "title": "Anticipatory Bail",
+    "act": "Code of Criminal Procedure",
+    "description": "Lets the High Court or Court of Session grant bail in anticipation of arrest in non-bailable offences."
+  },
+  "Section 439 CrPC": {
+    "title": "Special Powers of High Court or Court of Session Regarding Bail",
+    "act": "Code of Criminal Procedure",
+    "description": "Gives higher courts wider powers to grant bail, impose conditions, or set aside bail-related orders in non-bailable cases."
+  },
+  "Section 482 CrPC": {
+    "title": "Inherent Powers of High Court",
+    "act": "Code of Criminal Procedure",
+    "description": "Preserves inherent powers of the High Court to prevent abuse of process and secure the ends of justice."
+  },
+  "Section 9 CPC": {
+    "title": "Jurisdiction of Civil Courts",
+    "act": "Code of Civil Procedure",
+    "description": "Civil courts can try all suits of a civil nature unless their cognizance is expressly or impliedly barred."
+  },
+  "Section 11 CPC": {
+    "title": "Res Judicata",
+    "act": "Code of Civil Procedure",
+    "description": "Prevents the same issue from being tried again between the same parties once it has already been finally decided by a competent court."
+  },
+  "Section 10 Contract Act": {
+    "title": "What Agreements Are Contracts",
+    "act": "Indian Contract Act, 1872",
+    "description": "States the essentials for enforceable contracts, including free consent, lawful consideration, lawful object, and competency of parties."
+  },
+  "Section 73 Contract Act": {
+    "title": "Compensation for Loss or Damage Caused by Breach of Contract",
+    "act": "Indian Contract Act, 1872",
+    "description": "Provides compensation for losses naturally arising from breach of contract or which parties knew to be likely at the time of contracting."
+  },
+  "Section 74 Contract Act": {
+    "title": "Compensation Where Penalty Is Stipulated",
+    "act": "Indian Contract Act, 1872",
+    "description": "Allows reasonable compensation, subject to the contractual ceiling, when a contract specifies a sum to be paid upon breach."
+  },
+  "Section 138 Negotiable Instruments Act": {
+    "title": "Dishonour of Cheque for Insufficiency of Funds",
+    "act": "Negotiable Instruments Act, 1881",
+    "description": "Creates criminal liability where a cheque is dishonoured for insufficient funds and statutory notice requirements are met."
+  }
+}
