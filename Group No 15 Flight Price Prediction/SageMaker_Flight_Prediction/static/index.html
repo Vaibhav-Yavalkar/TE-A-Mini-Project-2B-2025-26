@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Price Predictor Pro - AI Flight Price Prediction</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-root">
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">✈️</span>
+        <div class="logo-text">
+          <h1>Flight Price</h1>
+          <p>Predictor Pro</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link active">🏠 Home</a>
+        <a href="#predict" class="nav-link">🎯 Predict</a>
+        <a href="#analytics" class="nav-link">📊 Analytics</a>
+        <a href="#insights" class="nav-link">📈 Insights</a>
+        <a href="#recommendations" class="nav-link">✨ Recommend</a>
+        <a href="#tools" class="nav-link">🛠️ Tools</a>
+        <a href="#alerts" class="nav-link">🔔 Alerts</a>
+        <a href="#overpriced" class="nav-link">🚨 Overpriced</a>
+        <a href="#about" class="nav-link">ℹ️ About</a>
+      </nav>
+      <footer class="sidebar-footer">
+        <p>✈️ Flight Price Predictor v2.0</p>
+        <p class="muted">Powered by AI</p>
+      </footer>
+    </aside>
+    <main class="main">
+      <header class="main-header">
+        <h2 class="header-title">AI Flight Price Prediction</h2>
+        <p class="header-subtitle">Smart predictions, rich analytics, and travel planning tools in a modern web experience.</p>
+      </header>
+      <section class="main-content">
+        <!-- Home -->
+        <div id="page-home" class="page active">
+          <div class="home-page">
+            <p id="home-error" class="section-subtitle error-msg" style="display:none;"></p>
+            <div class="grid grid-4">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Records</div>
+                    <div class="metric-value" id="home-records">Loading…</div>
+                  </div>
+                  <span class="badge">Dataset overview</span>
+                </div>
+                <div class="metric-label">Total number of flights in your training data.</div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Average Price</div>
+                    <div class="metric-value" id="home-avg">Loading…</div>
+                  </div>
+                  <span class="badge warning">Live from backend</span>
+                </div>
+                <div class="metric-label">Mean ticket price computed from the dataset.</div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Max Price</div>
+                    <div class="metric-value" id="home-max">Loading…</div>
+                  </div>
+                </div>
+                <div class="metric-label">Highest fare observed in the historical data.</div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Airlines</div>
+                    <div class="metric-value" id="home-airlines">Loading…</div>
+                  </div>
+                </div>
+                <div class="metric-label">Unique airlines available for prediction.</div>
+              </div>
+            </div>
+            <h3 class="section-title">Why this app?</h3>
+            <p class="section-subtitle">Plan smarter trips with AI-powered fare estimates, route analytics, and budgeting tools designed for both travellers and analysts.</p>
+            <div class="grid grid-3">
+              <div class="card">
+                <div class="card-title">🎯 95%+ Accuracy</div>
+                <p class="section-subtitle">Built on your XGBoost model and rich feature engineering to capture real-world fare dynamics.</p>
+              </div>
+              <div class="card">
+                <div class="card-title">📊 Visual Analytics</div>
+                <p class="section-subtitle">Airline comparisons, route trends, and price distributions presented with clean, modern charts.</p>
+              </div>
+              <div class="card">
+                <div class="card-title">🛠️ Smart Tools</div>
+                <p class="section-subtitle">Budget checker, airline comparison, and route explorer help you take action on the insights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Predict -->
+        <div id="page-predict" class="page">
+          <h3 class="section-title">Predict Flight Price</h3>
+          <p class="section-subtitle">Fill in the flight details below and the model will estimate the ticket price using your trained XGBoost pipeline.</p>
+          <form id="predict-form" class="card">
+            <div class="form-grid">
+              <div class="field">
+                <label>Airline</label>
+                <select id="predict-airline" name="airline" required>
+                  <option value="">Select airline</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Source</label>
+                <select id="predict-source" name="source" required>
+                  <option value="">Select source</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Destination</label>
+                <select id="predict-dest" name="destination" required>
+                  <option value="">Select destination</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Date of Journey</label>
+                <input type="date" name="date_of_journey" required>
+              </div>
+              <div class="field">
+                <label>Departure Time</label>
+                <input type="time" name="dep_time" required>
+              </div>
+              <div class="field">
+                <label>Arrival Time</label>
+                <input type="time" name="arrival_time" required>
+              </div>
+              <div class="field">
+                <label>Duration (minutes)</label>
+                <input type="number" name="duration" min="0" placeholder="e.g. 180" required>
+              </div>
+              <div class="field">
+                <label>Total Stops</label>
+                <input type="number" name="total_stops" min="0" placeholder="e.g. 1" required>
+              </div>
+              <div class="field">
+                <label>Additional Info</label>
+                <select id="predict-info" name="additional_info">
+                  <option value="">Select</option>
+                </select>
+              </div>
+            </div>
+            <button class="button-primary" type="submit" id="predict-btn">🚀 Predict</button>
+            <p id="predict-error" class="section-subtitle error-msg" style="display:none;"></p>
+            <div id="predict-result" class="result-card" style="display:none;">
+              <div class="result-value" id="predict-price"></div>
+              <div class="result-sub">Model output from XGBoost pipeline.</div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Analytics -->
+        <div id="page-analytics" class="page">
+          <h3 class="section-title">Analytics</h3>
+          <p class="section-subtitle">Live charts powered directly from your training data via the FastAPI backend.</p>
+          <p id="analytics-error" class="section-subtitle error-msg" style="display:none;"></p>
+          <div id="analytics-summary" class="grid grid-4" style="margin-bottom:14px; display:none;">
+            <div class="card"><div class="card-title">Flights</div><div class="metric-value" id="a-flights"></div></div>
+            <div class="card"><div class="card-title">Avg Price</div><div class="metric-value" id="a-avg"></div></div>
+            <div class="card"><div class="card-title">Max Price</div><div class="metric-value" id="a-max"></div></div>
+            <div class="card"><div class="card-title">Airlines</div><div class="metric-value" id="a-airlines"></div></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Price Distribution</div>
+                  <div class="card-caption">Histogram of fares across your dataset.</div>
+                </div>
+              </div>
+              <canvas id="chart-histogram"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Top Airlines</div>
+                  <div class="card-caption">Average ticket price by airline (top 10).</div>
+                </div>
+              </div>
+              <canvas id="chart-airlines"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insights -->
+        <div id="page-insights" class="page">
+          <h3 class="section-title">Insights & Recommendations</h3>
+          <p class="section-subtitle">Trend analysis, best time to book, and demand-based insights using your historical dataset.</p>
+          <p id="insights-error" class="section-subtitle error-msg" style="display:none;"></p>
+          <div class="card">
+            <div class="form-grid">
+              <div class="field">
+                <label>Source</label>
+                <select id="insights-source"><option value="">Select source</option></select>
+              </div>
+              <div class="field">
+                <label>Destination</label>
+                <select id="insights-dest"><option value="">Select destination</option></select>
+              </div>
+              <div class="field">
+                <label>Airline (optional)</label>
+                <select id="insights-airline"><option value="">All airlines</option></select>
+              </div>
+            </div>
+            <button class="button-primary" type="button" id="insights-btn">Run Insights</button>
+          </div>
+          <div class="grid grid-3" style="margin-top:14px;">
+            <div class="card">
+              <div class="card-title">Trend</div>
+              <p class="section-subtitle" id="insights-trend">Select a route and run insights.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Best time to book</div>
+              <p class="section-subtitle" id="insights-best">Select a route and run insights.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Demand insight</div>
+              <p class="section-subtitle" id="insights-demand">Select a route and run insights.</p>
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top:14px;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Price trend over time</div>
+                <div class="card-caption">Daily average price.</div>
+              </div>
+              <canvas id="chart-trend"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Monthly demand effect</div>
+                <div class="card-caption">Average price by month.</div>
+              </div>
+              <canvas id="chart-demand"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div id="page-recommendations" class="page">
+          <h3 class="section-title">Smart Recommendations</h3>
+          <p class="section-subtitle">Pick a route and preference. We recommend the best historical options.</p>
+          <p id="rec-error" class="section-subtitle error-msg" style="display:none;"></p>
+          <div class="card">
+            <div class="form-grid">
+              <div class="field">
+                <label>Source</label>
+                <select id="rec-source"><option value="">Select source</option></select>
+              </div>
+              <div class="field">
+                <label>Destination</label>
+                <select id="rec-dest"><option value="">Select destination</option></select>
+              </div>
+              <div class="field">
+                <label>Preference</label>
+                <select id="rec-pref">
+                  <option value="low_cost">Low cost</option>
+                  <option value="shortest">Shortest duration</option>
+                  <option value="preferred_airline">Preferred airline</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Preferred airline</label>
+                <select id="rec-airline"><option value="">Select airline</option></select>
+              </div>
+            </div>
+            <button class="button-primary" type="button" id="rec-btn">Get recommendations</button>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recommended flights</div>
+                <div class="card-caption">Top matches from your dataset.</div>
+              </div>
+              <span class="tag" id="rec-count">0 results</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Airline</th><th>Date</th><th>Dep</th><th>Arr</th><th>Stops</th><th>Duration</th><th>Price</th></tr></thead>
+                <tbody id="rec-tbody">
+                  <tr><td colspan="7" class="muted-cell">No results yet — choose route and click "Get recommendations".</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div id="page-tools" class="page">
+          <h3 class="section-title">Tools</h3>
+          <p class="section-subtitle">Budget checker, airline comparison, and route analysis.</p>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Budget Checker</div>
+                  <div class="card-caption">See what percentage of flights fall within your budget.</div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Budget (₹)</label>
+                <input type="number" id="tool-budget" placeholder="e.g. 6000" min="0">
+              </div>
+              <button class="button-primary" type="button" id="tool-budget-btn">Check affordability</button>
+              <p id="tool-budget-err" class="section-subtitle error-msg" style="display:none;"></p>
+              <div id="tool-budget-result" class="pill-row" style="margin-top:10px; display:none;">
+                <span class="badge" id="tool-budget-badge"></span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Airline Comparison</div>
+                  <div class="card-caption">Compare average fares between two airlines.</div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Airline 1</label>
+                  <select id="tool-a1"><option value="">Select</option></select>
+                </div>
+                <div class="field">
+                  <label>Airline 2</label>
+                  <select id="tool-a2"><option value="">Select</option></select>
+                </div>
+              </div>
+              <button class="button-primary" type="button" id="tool-compare-btn">Compare</button>
+              <p id="tool-compare-err" class="section-subtitle error-msg" style="display:none;"></p>
+              <div id="tool-compare-result" class="pill-row" style="margin-top:10px; display:none;"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Route Explorer</div>
+                  <div class="card-caption">Get insights for a specific route.</div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Source</label>
+                  <select id="tool-src"><option value="">Select</option></select>
+                </div>
+                <div class="field">
+                  <label>Destination</label>
+                  <select id="tool-dest"><option value="">Select</option></select>
+                </div>
+              </div>
+              <button class="button-primary" type="button" id="tool-route-btn">Analyze route</button>
+              <p id="tool-route-err" class="section-subtitle error-msg" style="display:none;"></p>
+              <div id="tool-route-result" class="pill-row" style="margin-top:10px; display:none;">
+                <span class="badge" id="tool-route-badge"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <div id="page-alerts" class="page">
+          <h3 class="section-title">Price Alerts</h3>
+          <p class="section-subtitle">Create an alert and check if the latest average price is below your target budget.</p>
+          <p id="alerts-error" class="section-subtitle error-msg" style="display:none;"></p>
+          <div class="card">
+            <div class="form-grid">
+              <div class="field">
+                <label>Source</label>
+                <select id="alerts-source"><option value="">Select source</option></select>
+              </div>
+              <div class="field">
+                <label>Destination</label>
+                <select id="alerts-dest"><option value="">Select destination</option></select>
+              </div>
+              <div class="field">
+                <label>Airline (optional)</label>
+                <select id="alerts-airline"><option value="">All airlines</option></select>
+              </div>
+              <div class="field">
+                <label>Target budget (₹)</label>
+                <input type="number" id="alerts-budget" min="0" placeholder="e.g. 9000">
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="button-primary" type="button" id="alerts-create-btn">Create alert</button>
+              <button class="button-secondary" type="button" id="alerts-check-btn" disabled>Check alert</button>
+            </div>
+            <p id="alerts-id-msg" class="section-subtitle" style="display:none;">Alert created. Your alert ID is <span class="tag" id="alerts-id"></span></p>
+            <div id="alerts-result" class="result-card" style="display:none; background:#1f2937;">
+              <div class="result-value" id="alerts-result-value"></div>
+              <div class="result-sub" id="alerts-result-sub"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overpriced -->
+        <div id="page-overpriced" class="page">
+          <h3 class="section-title">Overpriced Flight Detector</h3>
+          <p class="section-subtitle">Finds unusually high prices for a route using IQR-based anomaly detection.</p>
+          <p id="overpriced-error" class="section-subtitle error-msg" style="display:none;"></p>
+          <div class="card">
+            <div class="form-grid">
+              <div class="field">
+                <label>Source</label>
+                <select id="overpriced-source"><option value="">Select source</option></select>
+              </div>
+              <div class="field">
+                <label>Destination</label>
+                <select id="overpriced-dest"><option value="">Select destination</option></select>
+              </div>
+              <div class="field">
+                <label>Threshold (IQR multiplier)</label>
+                <input type="number" id="overpriced-threshold" step="0.1" min="0.5" max="5" value="1.5">
+              </div>
+            </div>
+            <button class="button-primary" type="button" id="overpriced-btn">Detect overpriced flights</button>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Results</div>
+                <div class="card-caption" id="overpriced-thresh-caption">Threshold price: —</div>
+              </div>
+              <span class="tag" id="overpriced-count">0 flagged</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Airline</th><th>Date</th><th>Stops</th><th>Duration</th><th>Price</th></tr></thead>
+                <tbody id="overpriced-tbody">
+                  <tr><td colspan="5" class="muted-cell">No results yet — choose route and click "Detect overpriced flights".</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div id="page-about" class="page">
+          <h3 class="section-title">About</h3>
+          <p class="section-subtitle">Flight Price Prediction v2.0 — pure HTML, CSS, and JavaScript frontend, powered by your Python/XGBoost model on the backend.</p>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title">Tech Stack</div>
+              <ul class="section-subtitle">
+                <li>Frontend: HTML, CSS, JavaScript (no React/Node)</li>
+                <li>Styling: Custom CSS with dark dashboard theme</li>
+                <li>Backend: Python FastAPI with XGBoost ML model</li>
+                <li>ML: XGBoost, Scikit-learn, Feature-engine</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title">Features</div>
+              <ul class="section-subtitle">
+                <li>✅ Flight price prediction using trained XGBoost model</li>
+                <li>✅ Dataset analytics & visualisation</li>
+                <li>✅ Budget, comparison, and route tools</li>
+                <li>✅ Clean navigation & responsive UI</li>
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <p class="section-subtitle">Made with ❤️ — HTML/CSS/JS edition.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
