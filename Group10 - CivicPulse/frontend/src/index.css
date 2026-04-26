@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Add these blocks to your existing index.css ─────────────────────────────
+   Place them after your existing @tailwind directives.                         */
+
+@layer utilities {
+
+  /* Card entrance — staggered via inline animation-delay */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+
+  /* Filter panel slide-down */
+  .animate-slideDown {
+    animation: slideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+  }
+
+  /* Existing breathe animation — keep as-is if already defined */
+  .animate-breathe {
+    animation: breathe 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes breathe {
+    from { transform: scale(1);    opacity: 0.6; }
+    to   { transform: scale(1.12); opacity: 1;   }
+  }
+}
