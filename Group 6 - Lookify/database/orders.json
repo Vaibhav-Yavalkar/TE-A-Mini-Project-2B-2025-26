@@ -1,0 +1,254 @@
+[
+    {
+        "order_id": "ORD-1771593451",
+        "date": "2026-02-20 18:47:31",
+        "email": "guest@lookify.com",
+        "items": [
+            {
+                "id": "13999",
+                "image": "fashion-dataset/images\\13999.jpg",
+                "name": "13999",
+                "price": 950,
+                "size": "S"
+            }
+        ],
+        "total": 950,
+        "address": {
+            "line1": "1502 maithili pride vartak nagar pokhran road no 1 Thane w",
+            "city": "133746",
+            "pincode": "400606"
+        },
+        "payment": "UPI (213@tyw)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1771593549",
+        "date": "2026-02-20 18:49:09",
+        "email": "guest@lookify.com",
+        "items": [
+            {
+                "id": "13999",
+                "image": "fashion-dataset/images\\13999.jpg",
+                "name": "13999",
+                "price": 950,
+                "size": "S"
+            }
+        ],
+        "total": 950,
+        "address": {
+            "line1": "1502 maithili pride vartak nagar pokhran road no 1 Thane w",
+            "city": "133746",
+            "pincode": "400606"
+        },
+        "payment": "UPI (213@tyw)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1771593613",
+        "date": "2026-02-20 18:50:13",
+        "email": "guest@lookify.com",
+        "items": [
+            {
+                "id": "14003",
+                "image": "fashion-dataset/images\\14003.jpg",
+                "name": "14003",
+                "price": 850,
+                "size": "S"
+            }
+        ],
+        "total": 850,
+        "address": {
+            "line1": "1502 maithili pride vartak nagar pokhran road no 1 Thane w",
+            "city": "133746",
+            "pincode": "400606"
+        },
+        "payment": "UPI (gv@fth)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1771593716",
+        "date": "2026-02-20 18:51:56",
+        "email": "guest@lookify.com",
+        "items": [
+            {
+                "id": "Police Men Black Dial Watch PL12889JVSB",
+                "image": "/fashion-dataset/images/29928.jpg",
+                "name": "Police Men Black Dial Watch PL12889JVSB",
+                "price": 2049,
+                "size": "M"
+            }
+        ],
+        "total": 2049,
+        "address": {
+            "line1": "1502 maithili pride vartak nagar pokhran road no 1 Thane w",
+            "city": "133746",
+            "pincode": "400606"
+        },
+        "payment": "UPI (3jirh2OIEJG@KE)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1771594009",
+        "date": "2026-02-20 18:56:49",
+        "email": "guest@lookify.com",
+        "items": [
+            {
+                "id": "Police Men Black Dial Watch PL12889JVSB",
+                "image": "/fashion-dataset/images/29928.jpg",
+                "name": "Police Men Black Dial Watch PL12889JVSB",
+                "price": 2049,
+                "size": "M"
+            }
+        ],
+        "total": 2049,
+        "address": {
+            "line1": "1502 maithili pride vartak nagar pokhran road no 1 Thane w",
+            "city": "133746",
+            "pincode": "400606"
+        },
+        "payment": "UPI (fef@feeds)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1773912618",
+        "date": "2026-03-19 15:00:18",
+        "email": "yashbhosale8105@gmail.com",
+        "items": [
+            {
+                "id": "Ganuchi Men Casual Black Casual Shoes",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/11960.jpg",
+                "name": "Ganuchi Men Casual Black Casual Shoes",
+                "price": 799,
+                "size": "M"
+            },
+            {
+                "id": "10794",
+                "image": "fashion-dataset/images\\10794.jpg",
+                "name": "10794",
+                "price": 1200,
+                "size": "S"
+            },
+            {
+                "id": "Vans Men Black Sk8-Hi Shoes",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/49499.jpg",
+                "name": "Vans Men Black Sk8-Hi Shoes",
+                "price": 1699,
+                "size": "M"
+            },
+            {
+                "id": "Nike Women Black T-shirt",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/2288.jpg",
+                "name": "Nike Women Black T-shirt",
+                "price": 1649,
+                "size": "M"
+            },
+            {
+                "id": "ADIDAS Men Lfc Auth Hood Grey Sweatshirts",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/13089.jpg",
+                "name": "ADIDAS Men Lfc Auth Hood Grey Sweatshirts",
+                "price": 1749,
+                "size": "M"
+            }
+        ],
+        "total": 7096,
+        "address": {
+            "city": "Thane",
+            "line1": "vartak nagar near hp gas pokran road no",
+            "pincode": "400606",
+            "state": "Maharashtra",
+            "street": "Flat no 1502 Maithili pride"
+        },
+        "payment": "UPI (yash@ybl)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1773914864",
+        "date": "2026-03-19 15:37:44",
+        "email": "yashbhosale8105@gmail.com",
+        "items": [
+            {
+                "id": "Just Natural Unisex Navy Blue Rain Jacket",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/52027.jpg",
+                "name": "Just Natural Unisex Navy Blue Rain Jacket",
+                "price": 1549,
+                "size": "M"
+            },
+            {
+                "id": "Nike Men Casual Olive Jacket",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/18201.jpg",
+                "name": "Nike Men Casual Olive Jacket",
+                "price": 1849,
+                "size": "M"
+            },
+            {
+                "id": "ADIDAS Originals Men Solid Green Jacket",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/19744.jpg",
+                "name": "ADIDAS Originals Men Solid Green Jacket",
+                "price": 849,
+                "size": "M"
+            },
+            {
+                "id": "12176",
+                "image": "fashion-dataset/images\\12176.jpg",
+                "name": "12176",
+                "price": 1200,
+                "size": "S"
+            },
+            {
+                "id": "12797",
+                "image": "fashion-dataset/images\\12797.jpg",
+                "name": "12797",
+                "price": 1200,
+                "size": "S"
+            }
+        ],
+        "total": 6647,
+        "address": {
+            "city": "Thane",
+            "line1": "vartak nagar near hp gas pokran road no",
+            "pincode": "400606",
+            "state": "Maharashtra",
+            "street": "Flat no 1502 Maithili pride"
+        },
+        "payment": "UPI (yash@ybl)",
+        "status": "Confirmed"
+    },
+    {
+        "order_id": "ORD-1774966610",
+        "date": "2026-03-31 19:46:50",
+        "email": "yashbhosale8105@gmail.com",
+        "items": [
+            {
+                "id": "Puma Men Heroes Red Jackets",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/16196.jpg",
+                "name": "Puma Men Heroes Red Jackets",
+                "price": 1549,
+                "size": "M"
+            },
+            {
+                "id": "Doodle Boys-Boys Acid Wash Blue Jeans",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/18180.jpg",
+                "name": "Doodle Boys-Boys Acid Wash Blue Jeans",
+                "price": 2999,
+                "size": "M"
+            },
+            {
+                "id": "Numero Uno Men Brown Shoes",
+                "image": "http://127.0.0.1:8000/fashion-dataset/images/55627.jpg",
+                "name": "Numero Uno Men Brown Shoes",
+                "price": 1599,
+                "size": "M"
+            }
+        ],
+        "total": 6147,
+        "address": {
+            "city": "Thane",
+            "line1": "vartak nagar near hp gas pokran road no",
+            "pincode": "400606",
+            "state": "Maharashtra",
+            "street": "Flat no 1502 Maithili pride"
+        },
+        "payment": "UPI (yash@ybl)",
+        "status": "Confirmed"
+    }
+]

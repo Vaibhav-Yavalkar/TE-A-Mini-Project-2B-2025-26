@@ -1,0 +1,56 @@
+[
+    {
+        "name": "yash",
+        "email": "yashbhosale696@gmail.com",
+        "password": "yash",
+        "phone": "",
+        "dob": "",
+        "gender": "",
+        "addresses": {
+            "home": {
+                "line1": "1502",
+                "street": "tewfwe",
+                "city": "egeggwgew",
+                "state": "ewgwe",
+                "pincode": "400505"
+            },
+            "work": "",
+            "other": ""
+        }
+    },
+    {
+        "name": "yash",
+        "email": "yashbhosale8105@gmail.com",
+        "password": "yash",
+        "phone": "",
+        "dob": "",
+        "gender": "",
+        "addresses": {
+            "home": {
+                "city": "Thane",
+                "line1": "vartak nagar near hp gas pokran road no",
+                "pincode": "400606",
+                "state": "Maharashtra",
+                "street": "Flat no 1502 Maithili pride"
+            },
+            "other": "",
+            "work": ""
+        },
+        "wishlist": [
+            {
+                "articleType": "Jackets",
+                "baseColour": "Black",
+                "gender": "Women",
+                "id": "6880",
+                "image": "/fashion-dataset/images/6880.jpg",
+                "masterCategory": "Apparel",
+                "price": 1249,
+                "productDisplayName": "Forever New Women Long Black Jacket",
+                "season": "Summer",
+                "subCategory": "Topwear",
+                "usage": "Casual",
+                "year": "2011"
+            }
+        ]
+    }
+]
