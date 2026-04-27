@@ -1,0 +1,5 @@
+[DEBUG] EMAIL_ADDRESS: lookify31@gmail.com
+[DEBUG] EMAIL_PASSWORD: lookify@765
+[DEBUG] SMTP_SERVER: smtp.gmail.com
+[DEBUG] SMTP_PORT: 465
+[DEBUG] SMTP_USE_SSL: True
