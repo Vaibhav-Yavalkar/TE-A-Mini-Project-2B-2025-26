@@ -1,0 +1,32 @@
+# LegalMind – Intelligent Legal Precedent Search System
+# Python 3.10+ recommended
+
+# Core
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# ML / NLP
+scikit-learn>=1.3.0
+nltk>=3.8.0
+joblib>=1.3.0
+
+# Configuration
+PyYAML>=6.0
+
+# UI
+streamlit>=1.28.0
+plotly>=5.18.0
+pypdf>=4.0.0
+
+# Data storage (optional)
+pyarrow>=14.0.0  # for parquet support
+
+# Future extensions
+networkx>=3.1        # citation graph, A* search
+torch>=2.0.0        # MLP classifier
+transformers>=4.0   # legal embeddings
+fastapi>=0.100.0    # REST API
+uvicorn>=0.22.0     # ASGI Server for FastAPI
+sentence-transformers>=2.2.0  # easy legal BERT embeddings
+lime>=0.2.0        # explainability
