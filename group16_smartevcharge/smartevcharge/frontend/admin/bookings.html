@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEVCharge Admin — Bookings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090f;
+      --bg2: #10101a;
+      --card: #15151f;
+      --card2: #1a1a28;
+      --accent: #8b31e4;
+      --accent2: #6613f4;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --red: #ef4444;
+      --orange: #f59e0b;
+      --text: #f1f0f7;
+      --text2: #9090b0;
+      --muted: #5a5a72;
+      --border: rgba(168, 85, 247, 0.14);
+      --sidebar: 220px;
+      --glow: 0 0 24px rgba(168, 85, 247, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Rajdhani', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Sidebar - Restored to original design */
+    .sidebar { width: var(--sidebar); background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; }
+    .sidebar-logo { padding: 20px 18px 16px; border-bottom: 1px solid var(--border); }
+    .logo-txt { font-size: 19px; color: var(--accent); letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
+    .logo-sub { font-size: 9px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; margin-top: 2px; }
+    .sidebar-admin { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .admin-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .admin-name { font-size: 13px; font-weight: 600; }
+    .admin-role { font-size: 10px; color: var(--accent); display: flex; align-items: center; gap: 4px; }
+    .admin-role::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+    .nav-sec { padding: 8px 18px 4px; font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 18px; color: var(--text2); font-size: 13px; font-weight: 500; transition: .18s; border-left: 3px solid transparent; }
+    .nav-item:hover { color: var(--text); background: rgba(168, 85, 247, 0.06); }
+    .nav-item.active { color: var(--accent); background: rgba(168, 85, 247, 0.1); border-left-color: var(--accent); }
+    .nav-item i { width: 16px; text-align: center; font-size: 13px; }
+    .sidebar-bottom { padding: 14px 18px; border-top: 1px solid var(--border); }
+    .btn-logout { width: 100%; padding: 9px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; color: var(--red); font-size: 12px; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-logout:hover { background: rgba(239, 68, 68, 0.2); }
+
+    /* Main Content */
+    .main { margin-left: var(--sidebar); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .topbar-left h3 { font-size: 20px; font-weight: 700; }
+    .topbar-left p { font-size: 11px; color: var(--text2); margin-top: 2px; }
+    .top-badge { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 5px 12px; font-size: 11px; color: var(--green); display: flex; align-items: center; gap: 5px; }
+    .top-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    
+    .content { padding: 24px 28px; flex: 1; }
+    
+    /* Layout Alignment Fixes */
+    .action-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .action-group { display: flex; align-items: center; gap: 10px; }
+    
+    .btn-primary { background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: .2s; box-shadow: 0 4px 12px rgba(139, 49, 228, 0.2); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(139, 49, 228, 0.3); }
+    .btn-secondary { background: var(--card); border: 1px solid var(--border); padding: 10px 16px; border-radius: 9px; color: var(--text2); font-size: 12px; font-weight: 500; cursor: pointer; transition: .2s; display: flex; align-items: center; gap: 8px; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+    .search-container { flex: 1; min-width: 300px; position: relative; }
+    .search-container i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-input { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px 11px 40px; color: var(--text); font-size: 13px; outline: none; transition: .2s; }
+    .search-input:focus { border-color: var(--accent); }
+
+    .filter-sel { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; color: var(--text); font-size: 13px; outline: none; cursor: pointer; }
+
+    /* Table Fixes */
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .tbl th { text-align: left; padding: 14px 18px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); background: var(--card2); }
+    .tbl td { padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, .03); vertical-align: middle; white-space: nowrap; }
+    .tbl tr:hover td { background: rgba(139, 49, 228, 0.04); }
+    
+    .booking-id { color: var(--accent); font-weight: 600; white-space: nowrap; min-width: 150px; }
+    .amt-cell { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; color: var(--green); }
+    
+    .pill { padding: 3px 10px; border-radius: 10px; font-size: 10px; font-weight: 600; display: inline-block; text-transform: capitalize; }
+    .pill.completed { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .pill.pending { background: rgba(245, 158, 11, 0.15); color: var(--orange); }
+    .pill.cancelled { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .pill.confirmed, .pill.active { background: rgba(6, 182, 212, 0.15); color: var(--cyan); }
+    .pill.in-progress { background: rgba(139, 49, 228, 0.15); color: var(--accent); }
+
+    .actions-cell { display: flex; gap: 8px; }
+    .act-btn { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; transition: .2s; }
+    .act-btn.edit { color: var(--blue); background: rgba(59, 130, 246, 0.1); }
+    .act-btn.edit:hover { background: var(--blue); color: #fff; }
+    .act-btn.cancel { color: var(--orange); background: rgba(245, 158, 11, 0.1); }
+    .act-btn.cancel:hover { background: var(--orange); color: #fff; }
+    .act-btn.delete { color: var(--red); background: rgba(239, 68, 68, 0.1); }
+    .act-btn.delete:hover { background: var(--red); color: #fff; }
+
+    /* Modal */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--card2); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 600px; overflow: hidden; animation: modalIn .3s ease-out; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h3 { font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .modal-header h3 i { color: var(--accent); }
+    .modal-body { padding: 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .form-control { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 13px; outline: none; }
+    .form-control:focus { border-color: var(--accent); }
+    .modal-footer { padding: 20px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+    
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 20px; display: none; align-items: center; gap: 10px; font-size: 13px; z-index: 1100; box-shadow: var(--glow); }
+    .toast.show { display: flex; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-txt"><i class="fas fa-bolt"></i> SmartEV</div>
+      <div class="logo-sub">Admin Panel</div>
+    </div>
+    <div class="sidebar-admin">
+      <div class="admin-avatar" id="admin-avatar">A</div>
+      <div>
+        <div class="admin-name" id="admin-name">Admin</div>
+        <div class="admin-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-sec">Overview</div>
+      <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a class="nav-item active" href="bookings.html"><i class="fas fa-calendar-alt"></i> Bookings</a>
+      <div class="nav-sec">Management</div>
+      <a class="nav-item" href="stations.html"><i class="fas fa-charging-station"></i> Stations</a>
+      <a class="nav-item" href="users.html"><i class="fas fa-users"></i> Users</a>
+      <a class="nav-item" href="revenue.html"><i class="fas fa-chart-line"></i> Revenue</a>
+      <div class="nav-sec">System</div>
+      <a class="nav-item" href="reports.html"><i class="fas fa-file-export"></i> Reports</a>
+      <a class="nav-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h3>Booking Management</h3>
+        <p>Approve, cancel, edit and delete all slot bookings</p>
+      </div>
+      <div class="topbar-right">
+        <div class="top-badge">System Online</div>
+        <button class="icon-btn btn-secondary" style="padding: 10px;" onclick="loadBookings()"><i class="fas fa-rotate"></i></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="action-bar">
+        <div class="action-group">
+          <button class="btn-secondary"><i class="fas fa-sync"></i> Sync Live</button>
+          <button class="btn-secondary"><i class="fas fa-file-export"></i> Export CSV</button>
+          <button class="btn-primary"><i class="fas fa-plus"></i> Add Booking</button>
+        </div>
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" id="search-input" placeholder="Search by ID, user, station..." oninput="filterTable()">
+        </div>
+        <select class="filter-sel" id="status-filter" onchange="filterTable()">
+          <option value="">All Bookings</option>
+          <option value="active">Active</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>User</th>
+              <th>Email</th>
+              <th>Station</th>
+              <th>Date</th>
+              <th>Slot</th>
+              <th>Charger</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body">
+            <tr><td colspan="10" style="text-align:center;padding:60px;color:var(--muted);"><i class="fas fa-spinner fa-spin"></i> Loading bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-pen"></i> Edit Booking</h3>
+        <i class="fas fa-times" style="cursor:pointer;color:var(--muted);" onclick="closeModal()"></i>
+      </div>
+      <div class="modal-body">
+        <form class="form-grid" id="edit-form">
+          <div class="form-group">
+            <label>Booking ID</label>
+            <input type="text" class="form-control" id="m-id" disabled>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select class="form-control" id="m-status">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="in-progress">In-Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>User Name</label>
+            <input type="text" class="form-control" id="m-user">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" id="m-email">
+          </div>
+          <div class="form-group">
+            <label>Station</label>
+            <input type="text" class="form-control" id="m-station">
+          </div>
+          <div class="form-group">
+            <label>Charger Type</label>
+            <select class="form-control" id="m-charger">
+              <option value="AC 7.7kW">AC 7.7kW</option>
+              <option value="DC 50kW">DC 50kW</option>
+              <option value="DC 150kW">DC 150kW</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" class="form-control" id="m-date">
+          </div>
+          <div class="form-group">
+            <label>Time Slot</label>
+            <input type="text" class="form-control" id="m-slot">
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" class="form-control" id="m-amount">
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select class="form-control" id="m-pay">
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+              <option value="Wallet">Wallet</option>
+              <option value="Net Banking">Net Banking</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" style="background:#d03d3d;margin-right:auto;box-shadow:none;" onclick="cancelFromModal()"><i class="fas fa-ban"></i> Cancel Booking</button>
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveChanges()"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i id="toast-icon"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const adminToken = localStorage.getItem('adminToken');
+    const adminUser = JSON.parse(localStorage.getItem('adminUser') || '{}');
+    if (!adminToken || adminUser.role !== 'admin') window.location.href = 'login.html';
+    
+    document.getElementById('admin-name').textContent = adminUser.name || 'Admin';
+    document.getElementById('admin-avatar').textContent = (adminUser.name || 'A').charAt(0).toUpperCase();
+
+    document.getElementById('logout-btn').onclick = () => {
+      localStorage.removeItem('adminToken'); localStorage.removeItem('adminUser'); window.location.href = 'login.html';
+    };
+
+    let allBookings = [];
+    let currentEditId = null;
+
+    async function loadBookings() {
+      try {
+        const res = await fetch('http://localhost:3000/api/bookings', {
+          headers: { 'Authorization': 'Bearer ' + adminToken }
+        });
+        const data = await res.json();
+        allBookings = data.bookings || [];
+        renderTable(allBookings);
+      } catch (err) { showToast('Failed to load bookings', 'error'); }
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('bookings-body');
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:60px;color:var(--muted);">No bookings found</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.map(b => {
+        const id = b._id ? b._id.substring(b._id.length - 8).toUpperCase() : '00000000';
+        const date = b.startTime ? new Date(b.startTime).toLocaleDateString('en-CA') : 'N/A';
+        const slot = b.startTime ? new Date(b.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }) : 'N/A';
+        const type = b.chargerType || (b.station && b.station.chargingSpeed === 'fast' ? 'DC 50kW' : 'AC 7.7kW');
+        
+        return `
+          <tr>
+            <td class="booking-id">SEC-2026-${id}</td>
+            <td style="font-weight:600;color:var(--text);">${b.user?.name || 'Guest'}</td>
+            <td style="font-size:11px;opacity:0.6;">${b.user?.email || 'N/A'}</td>
+            <td>${b.station?.name || 'Station'}</td>
+            <td>${date}</td>
+            <td>${slot}</td>
+            <td>${type}</td>
+            <td class="amt-cell">₹${b.totalAmount || 0}</td>
+            <td><span class="pill ${b.status}">${b.status}</span></td>
+            <td>
+              <div class="actions-cell">
+                <div class="act-btn edit" onclick="openEditModal('${b._id}')"><i class="fas fa-pen"></i></div>
+                <div class="act-btn cancel" onclick="cancelBooking('${b._id}')"><i class="fas fa-ban"></i></div>
+                <div class="act-btn delete" onclick="deleteBooking('${b._id}')"><i class="fas fa-trash"></i></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterTable() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const s = document.getElementById('status-filter').value;
+      const filtered = allBookings.filter(b => {
+        const match = (b.user?.name || '').toLowerCase().includes(q) || (b.station?.name || '').toLowerCase().includes(q) || (b._id || '').toLowerCase().includes(q);
+        const statusMatch = !s || (s === 'active' ? (b.status === 'confirmed' || b.status === 'in-progress') : b.status === s);
+        return match && statusMatch;
+      });
+      renderTable(filtered);
+    }
+
+    function openEditModal(id) {
+      currentEditId = id;
+      const b = allBookings.find(x => x._id === id);
+      if (!b) return;
+
+      document.getElementById('m-id').value = `SEC-2026-${id.substring(id.length - 8).toUpperCase()}`;
+      document.getElementById('m-status').value = b.status;
+      document.getElementById('m-user').value = b.user?.name || '';
+      document.getElementById('m-email').value = b.user?.email || '';
+      document.getElementById('m-station').value = b.station?.name || '';
+      document.getElementById('m-charger').value = b.chargerType || 'AC 7.7kW';
+      document.getElementById('m-date').value = b.startTime ? new Date(b.startTime).toLocaleDateString('en-CA') : '';
+      document.getElementById('m-slot').value = b.startTime ? new Date(b.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+      document.getElementById('m-amount').value = b.totalAmount || 0;
+      document.getElementById('m-pay').value = 'UPI';
+
+      document.getElementById('edit-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('edit-modal').classList.remove('open');
+      currentEditId = null;
+    }
+
+    async function saveChanges() {
+      if (!currentEditId) return;
+      const updates = {
+        status: document.getElementById('m-status').value,
+        chargerType: document.getElementById('m-charger').value,
+        totalAmount: Number(document.getElementById('m-amount').value)
+      };
+      try {
+        const res = await fetch(`http://localhost:3000/api/bookings/${currentEditId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken },
+          body: JSON.stringify(updates)
+        });
+        if (res.ok) { showToast('Booking updated'); closeModal(); loadBookings(); }
+      } catch (e) { showToast('Update failed', 'error'); }
+    }
+
+    async function cancelBooking(id) {
+      if (!confirm('Cancel this booking?')) return;
+      try {
+        const res = await fetch(`http://localhost:3000/api/bookings/${id}/cancel`, {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + adminToken }
+        });
+        if (res.ok) { showToast('Booking cancelled'); loadBookings(); }
+      } catch (e) { showToast('Action failed', 'error'); }
+    }
+
+    async function deleteBooking(id) {
+      if (!confirm('Delete this record?')) return;
+      try {
+        const res = await fetch(`http://localhost:3000/api/bookings/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': 'Bearer ' + adminToken }
+        });
+        if (res.ok) { showToast('Booking deleted'); loadBookings(); }
+      } catch (e) { showToast('Action failed', 'error'); }
+    }
+
+    function cancelFromModal() { if (currentEditId) { cancelBooking(currentEditId); closeModal(); } }
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      const icon = document.getElementById('toast-icon');
+      icon.className = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+      icon.style.color = type === 'error' ? 'var(--red)' : 'var(--green)';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    loadBookings();
+  </script>
+</body>
+</html>

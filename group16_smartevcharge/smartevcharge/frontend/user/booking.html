@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEVCharge — Book Slot</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #111118;
+      --bg-card: #16161f;
+      --bg-card2: #1c1c28;
+      --neon-green: #00f5a0;
+      --neon-blue: #00d4ff;
+      --neon-purple: #a855f7;
+      --neon-orange: #ff6b35;
+      --text-primary: #f0f0f5;
+      --text-secondary: #9090a8;
+      --text-muted: #5a5a72;
+      --border: rgba(0, 245, 160, 0.12);
+      --sidebar-w: 240px;
+      --glow-green: 0 0 20px rgba(0, 245, 160, 0.3);
+      --danger: #ff4d6d;
+      --warning: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── Layout ───────────────────────────────────── */
+    #app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-txt {
+      font-size: 19px;
+      color: var(--neon-green);
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .sidebar-user {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0a0a0f;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--neon-green);
+    }
+
+    .nav {
+      flex: 1;
+      padding: 10px 0;
+      overflow-y: auto;
+    }
+
+    .nav-sec {
+      padding: 8px 18px 4px;
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: .18s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+      background: rgba(0, 245, 160, 0.06);
+    }
+
+    .nav-item.active {
+      color: var(--neon-green);
+      background: rgba(0, 245, 160, 0.1);
+      border-left-color: var(--neon-green);
+    }
+
+    .nav-item i {
+      width: 16px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .sidebar-bottom {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 9px;
+      background: rgba(255, 77, 109, 0.1);
+      border: 1px solid rgba(255, 77, 109, 0.2);
+      border-radius: 8px;
+      color: var(--danger);
+      font-size: 12px;
+      cursor: pointer;
+      transition: .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-logout:hover {
+      background: rgba(255, 77, 109, 0.2);
+    }
+
+    /* ── Main ─────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w);
+      width: calc(100% - var(--sidebar-w));
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-left h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .topbar-left h3 span {
+      color: var(--neon-green);
+    }
+
+    .topbar-left p {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .content {
+      padding: 32px 40px;
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Cards ────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-glow {
+      box-shadow: 0 0 30px rgba(0, 245, 160, 0.06);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* ── Date & Charger row ───────────────────────── */
+    .date-charger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .charger-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .charger-btn {
+      padding: 10px 18px;
+      border: 2px solid var(--border);
+      background: var(--bg-card2);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .charger-btn.active,
+    .charger-btn:hover {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      background: rgba(0, 245, 160, 0.08);
+    }
+
+    .form-control {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 13px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--neon-green);
+    }
+
+    /* ── Slot grid ────────────────────────────────── */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .slot-btn {
+      padding: 14px 10px;
+      border-radius: 10px;
+      border: 1.5px solid;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .slot-btn .slot-icon {
+      font-size: 11px;
+      opacity: .7;
+    }
+
+    .slot-btn.available {
+      border-color: rgba(0, 245, 160, 0.3);
+      color: var(--neon-green);
+      background: rgba(0, 245, 160, 0.05);
+    }
+
+    .slot-btn.available:hover {
+      border-color: var(--neon-green);
+      background: rgba(0, 245, 160, 0.12);
+    }
+
+    .slot-btn.selected {
+      border-color: var(--neon-green);
+      background: var(--neon-green);
+      color: #0a0a0f;
+    }
+
+    .slot-btn.selected .slot-icon {
+      opacity: 1;
+    }
+
+    .slot-btn.booked {
+      border-color: rgba(255, 77, 109, 0.4);
+      color: var(--danger);
+      background: rgba(255, 77, 109, 0.08);
+      cursor: not-allowed;
+      opacity: .7;
+    }
+
+    /* ── Legend ───────────────────────────────────── */
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* ── Summary ──────────────────────────────────── */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 245, 160, 0.18);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 13px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row .label {
+      color: var(--text-secondary);
+    }
+
+    .summary-row.total {
+      font-weight: 700;
+      font-size: 15px;
+      font-family: 'Rajdhani', sans-serif;
+      border-top: 1px solid rgba(0, 245, 160, 0.15);
+      border-bottom: none;
+      padding-top: 14px;
+      margin-top: 4px;
+    }
+
+    .btn-cta {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--neon-green), #00c896);
+      border: none;
+      border-radius: 12px;
+      color: #0a0a0f;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--glow-green);
+    }
+
+    .btn-cta:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ── Live badge ───────────────────────────────── */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--neon-green);
+      background: rgba(0, 245, 160, 0.1);
+      border: 1px solid rgba(0, 245, 160, 0.2);
+      border-radius: 20px;
+      padding: 3px 9px;
+      margin-left: 10px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.7); }
+    }
+
+    /* ── Toast ────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card2);
+      border: 1px solid rgba(0, 212, 255, 0.12);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      z-index: 9999;
+      transform: translateX(240%);
+      transition: .35s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    /* ── Station select (minimal, hidden when pre-selected) ── */
+    .station-select-wrap {
+      margin-bottom: 20px;
+    }
+
+    .station-select-wrap.hidden {
+      display: none;
+    }
+
+    .station-select-wrap select {
+      width: 100%;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slot-grid .slot-btn {
+      animation: fadeInUp .2s ease both;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg) }
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0, 0, 0, .2);
+      border-top-color: #0a0a0f;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-txt"><i class="fas fa-bolt"></i> SmartEV</div>
+        <div class="logo-sub">Charging Portal</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div>
+          <div class="user-name" id="user-name">User</div>
+          <div class="user-role">EV user</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-sec">Main</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a class="nav-item" href="stations.html"><i class="fas fa-charging-station"></i> Find Station</a>
+        <div class="nav-sec">Booking</div>
+        <a class="nav-item" href="station-detail.html"><i class="fas fa-info-circle"></i> Station Details</a>
+        <a class="nav-item active" href="booking.html"><i class="fas fa-calendar-plus"></i> Book Slot</a>
+        <a class="nav-item" href="payment.html"><i class="fas fa-credit-card"></i> Payment</a>
+        <a class="nav-item" href="confirmation.html"><i class="fas fa-check-circle"></i> Confirmation</a>
+        <div class="nav-sec">Account</div>
+        <a class="nav-item" href="profile.html"><i class="fas fa-user"></i> Profile &amp; History</a>
+        <div class="nav-sec">More</div>
+        <a class="nav-item" href="about.html"><i class="fas fa-circle-info"></i> About Us</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <h3>Book <span>Slot</span></h3>
+          <p>Select your preferred charging slot</p>
+        </div>
+      </div>
+      <div class="content">
+
+        <!-- Station select (shown only if no pre-selected station) -->
+        <div class="station-select-wrap" id="station-select-wrap">
+          <div class="card">
+            <div class="card-title">Select Station</div>
+            <select class="form-control" id="station-select" onchange="onStationChange()" style="width:100%;">
+              <option value="">Loading stations…</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date & Charger Type -->
+        <div class="card card-glow">
+          <div class="card-title">Select Date & Charger Type</div>
+          <div class="date-charger-row">
+            <div class="charger-grid" id="charger-grid">
+              <button class="charger-btn active" onclick="selectCharger(this,'AC 7.7kW')">⚡ AC 7.7kW — ₹<span class="ch-price">8</span>/kWh</button>
+              <button class="charger-btn" onclick="selectCharger(this,'DC 50kW')">⚡⚡ DC 50kW — ₹<span class="ch-price">12</span>/kWh</button>
+              <button class="charger-btn" onclick="selectCharger(this,'DC 150kW')">⚡⚡⚡ DC 150kW — ₹<span class="ch-price">18</span>/kWh</button>
+            </div>
+            <input type="date" class="form-control" id="booking-date" onchange="generateSlots()" style="flex-shrink:0;">
+          </div>
+        </div>
+
+        <!-- Available Time Slots -->
+        <div class="card">
+          <div style="display:flex;align-items:center;margin-bottom:14px;">
+            <div class="card-title" style="margin-bottom:0;">Available Time Slots</div>
+            <span class="live-badge" id="live-badge" style="display:none;">
+              <span class="live-dot"></span> LIVE
+            </span>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(0,245,160,0.4);border:1px solid var(--neon-green);"></span>Available</span>
+            <span class="legend-item"><span class="legend-dot" style="background:rgba(255,77,109,0.5);"></span>Booked</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--neon-green);"></span>Selected</span>
+          </div>
+          <div id="slot-clock" style="font-size:11px;color:var(--text-muted);margin-bottom:10px;"></div>
+          <div class="slot-grid" id="slot-grid">
+            <p style="color:var(--text-muted);font-size:13px;">Select a station and date first</p>
+          </div>
+        </div>
+
+        <!-- Booking Summary -->
+        <div class="summary-card">
+          <div class="card-title">Booking Summary</div>
+          <button class="btn-cta" id="book-btn" onclick="proceedToPayment()" style="margin-top:16px;">
+            <i class="fas fa-arrow-right"></i> Proceed to Payment
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="toast-msg"></span></div>
+
+  <script src="/shared/api.js"></script>
+  <script>
+    if (!requireUserAuth()) throw new Error('Not authenticated');
+    const user = getUser();
+    document.getElementById('user-name').textContent = user.name || 'User';
+    document.getElementById('user-avatar').textContent = (user.name || 'U').charAt(0).toUpperCase();
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('token'); localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    // Pre-fill from URL params
+    const p = new URLSearchParams(window.location.search);
+    const preStationId = p.get('stationId');
+    const preStationName = p.get('stationName');
+    const preLat = p.get('lat');
+    const preLng = p.get('lng');
+    const preAddr = p.get('addr');
+
+    let state = {
+      stationId: '', stationName: '—', stationAddr: '',
+      lat: '', lng: '',
+      charger: 'AC 7.7kW', priceAC: 8, priceDC: 12, priceDCH: 18,
+      slot: '', date: ''
+    };
+
+    // ── Helper: user-scoped booking key ─────────────
+    const userId = user._id || user.id || user.email || 'guest';
+
+    // ── Booked slots cache ───
+    function getBookedSlotsKey(stationId, date) {
+      if (stationId && stationId !== 'undefined' && stationId !== 'null') {
+        return `bookedSlots_${stationId}_${date}`;
+      }
+      // Fallback for when ID is missing/corrupted
+      const nameKey = (state.stationName || 'unknown').toLowerCase().replace(/[^a-z0-9]/g, '-');
+      console.warn('[Booking] Missing ID, using name key:', nameKey);
+      return `bookedSlots_gen_${nameKey}_${date}`;
+    }
+    function getCachedBookedSlots(stationId, date) {
+      try {
+        const raw = localStorage.getItem(getBookedSlotsKey(stationId, date));
+        return raw ? JSON.parse(raw) : [];
+      } catch { return []; }
+    }
+    function cacheBookedSlots(stationId, date, slots) {
+      localStorage.setItem(getBookedSlotsKey(stationId, date), JSON.stringify(slots));
+    }
+
+    // ── User-specific local bookings ─────────────────
+    function getUserBookingsKey() {
+      return `localBookings_${userId}`;
+    }
+    function getUserLocalBookings() {
+      const stored = JSON.parse(localStorage.getItem(getUserBookingsKey()) || '[]');
+      const conf = JSON.parse(sessionStorage.getItem('confirmationData') || 'null');
+      if (conf && conf.bookingId) {
+        const confUserId = conf.userId || null;
+        if (!confUserId || confUserId === userId) {
+          if (!stored.some(b => b.bookingId === conf.bookingId)) {
+            stored.push({ ...conf, userId });
+            localStorage.setItem(getUserBookingsKey(), JSON.stringify(stored));
+          }
+        }
+      }
+      return stored;
+    }
+
+    // Default to today
+    const today = new Date();
+    document.getElementById('booking-date').value = today.toISOString().split('T')[0];
+    state.date = document.getElementById('booking-date').value;
+
+    function selectCharger(btn, charger) {
+      document.querySelectorAll('.charger-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.charger = charger;
+      updateSummary();
+      generateSlots();
+    }
+
+    function getPrice() {
+      if (state.charger.startsWith('DC 150')) return state.priceDCH;
+      if (state.charger.startsWith('DC')) return state.priceDC;
+      return state.priceAC;
+    }
+
+    function updateSummary() {
+      const price = getPrice();
+      const gst = Math.round(price * 0.18);
+      const total = price + 5 + gst;
+      document.getElementById('sum-station').textContent = state.stationName;
+      document.getElementById('sum-date').textContent = state.date ? new Date(state.date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+      document.getElementById('sum-slot').textContent = state.slot || 'Select a slot';
+      document.getElementById('sum-charger').textContent = state.charger;
+      document.getElementById('sum-total').textContent = '₹' + total;
+
+      // Update charger button prices
+      const prices = [state.priceAC, state.priceDC, state.priceDCH];
+      document.querySelectorAll('.ch-price').forEach((el, i) => el.textContent = prices[i]);
+    }
+
+    // ── Fetch booked slots ────────────
+    async function fetchBookedSlots(stationId, date) {
+      if (!stationId || !date) return [];
+      try {
+        const data = await apiCall(`/slots/available?stationId=${stationId}&date=${date}`);
+        const apiBooked = (data.bookedSlots || []);
+        const localBooked = getUserLocalBookings()
+          .filter(b => b.stationId === stationId && b.date === date)
+          .map(b => b.slot)
+          .filter(Boolean);
+        const merged = Array.from(new Set([...apiBooked, ...localBooked]));
+        cacheBookedSlots(stationId, date, merged);
+        return merged;
+      } catch {
+        return getCachedBookedSlots(stationId, date);
+      }
+    }
+
+    async function generateSlots() {
+      const stationId = state.stationId;
+      const date = document.getElementById('booking-date').value;
+      state.date = date;
+
+      if (!stationId) {
+        document.getElementById('slot-grid').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">Select a station first</p>';
+        document.getElementById('live-badge').style.display = 'none';
+        return;
+      }
+
+      const TIMES = ['06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00',
+        '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+
+      renderSlots(TIMES, getCachedBookedSlots(stationId, date), stationId, date);
+
+      const bookedTimes = await fetchBookedSlots(stationId, date);
+      if (state.stationId !== stationId || state.date !== date) return;
+      renderSlots(TIMES, bookedTimes, stationId, date);
+      document.getElementById('live-badge').style.display = 'inline-flex';
+    }
+
+    function renderSlots(times, booked, stationId, date) {
+      const now = new Date();
+      const todayStr = now.toISOString().split('T')[0];
+      const isToday = (date || state.date) === todayStr;
+      const currentHour = now.getHours();
+      const currentMin = now.getMinutes();
+
+      const clockEl = document.getElementById('slot-clock');
+      if (clockEl) {
+        if (isToday) {
+          const fmt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+          clockEl.textContent = `Current time: ${fmt} · Showing future slots only`;
+        } else {
+          clockEl.textContent = '';
+        }
+      }
+
+      const futureTimes = times.filter(t => {
+        if (!isToday) return true;
+        const [h] = t.split(':').map(Number);
+        if (h > currentHour) return true;
+        if (h === currentHour && currentMin === 0) return true;
+        return false;
+      });
+
+      if (futureTimes.length === 0) {
+        document.getElementById('slot-grid').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">No more slots available today. Please select tomorrow.</p>';
+        return;
+      }
+
+      document.getElementById('slot-grid').innerHTML = futureTimes.map((t, i) => {
+        const isBooked = Array.isArray(booked) && booked.includes(t);
+        let cls;
+        if (isBooked) cls = 'booked';
+        else if (state.slot === t) cls = 'selected';
+        else cls = 'available';
+
+        const onclick = isBooked ? '' : `pickSlot('${t}')`;
+        const style = `animation-delay:${i * 0.03}s`;
+        return `<div class="slot-btn ${cls}" onclick="${onclick}" style="${style}" title="${isBooked ? 'Already booked' : t}"><span class="slot-icon"><i class="fas fa-bolt"></i></span> ${t}</div>`;
+      }).join('');
+
+      updateSummary();
+    }
+
+    function padHour(t) {
+      const [h, m] = t.split(':').map(Number);
+      return `${String(h + 1).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function pickSlot(t) {
+      state.slot = t;
+      const TIMES = ['06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00',
+        '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+      const booked = getCachedBookedSlots(state.stationId, state.date);
+      renderSlots(TIMES, booked, state.stationId, state.date);
+    }
+
+    function onStationChange() {
+      const sel = document.getElementById('station-select');
+      const opt = sel.options[sel.selectedIndex];
+      state.stationId = opt.value;
+      state.stationName = opt.text;
+      state.stationAddr = opt.dataset.addr || '';
+      state.priceAC = parseFloat(opt.dataset.ac || 8);
+      state.priceDC = parseFloat(opt.dataset.dc || 12);
+      state.priceDCH = parseFloat(opt.dataset.dch || 18);
+      state.lat = opt.dataset.lat || '';
+      state.lng = opt.dataset.lng || '';
+      state.slot = '';
+      generateSlots();
+      updateSummary();
+    }
+
+    async function loadStations() {
+      try {
+        const data = await apiCall('/stations');
+        const sel = document.getElementById('station-select');
+        sel.innerHTML = '<option value="">— Select a station —</option>' +
+          data.stations.map(s => {
+            let sid = s._id;
+            if (!sid || sid === 'undefined' || sid === 'null') sid = 'gen-' + s.name.toLowerCase().replace(/[^a-z0-9]/g, '-');
+            return `<option value="${sid}" data-addr="${s.address || ''}" data-ac="${s.pricePerHour || 8}" data-dc="${(s.pricePerHour || 8) + 4}" data-dch="${(s.pricePerHour || 8) + 10}" data-lat="${s.latitude||''}" data-lng="${s.longitude||''}">${s.name}</option>`;
+          }).join('');
+        if (preStationId) {
+          sel.value = preStationId;
+          if (!sel.value && preStationName) {
+            sel.innerHTML += `<option value="${preStationId}" data-addr="${preAddr||''}" data-lat="${preLat||''}" data-lng="${preLng||''}">${decodeURIComponent(preStationName)}</option>`;
+            sel.value = preStationId;
+          }
+          onStationChange();
+          // Hide station selector when pre-selected
+          document.getElementById('station-select-wrap').classList.add('hidden');
+        }
+      } catch (e) {
+        showToast('Failed to load stations', 'error');
+      }
+    }
+
+    function proceedToPayment() {
+      if (!state.stationId) { showToast('Please select a station', 'warning'); return; }
+      if (!state.slot) { showToast('Please select a time slot', 'warning'); return; }
+      if (!state.date) { showToast('Please select a date', 'warning'); return; }
+
+      const booked = getCachedBookedSlots(state.stationId, state.date);
+      if (booked.includes(state.slot)) {
+        showToast('This slot was just booked by someone else. Please pick another.', 'error');
+        generateSlots();
+        return;
+      }
+
+      const ctx = {
+        stationId: state.stationId,
+        stationName: state.stationName,
+        stationAddr: state.stationAddr,
+        latitude: state.lat,
+        longitude: state.lng,
+        date: state.date,
+        slot: state.slot,
+        charger: state.charger,
+        duration: 1,
+        vehicleType: 'car',
+        price: getPrice(),
+        total: getPrice() + 5 + Math.round(getPrice() * 0.18)
+      };
+      sessionStorage.setItem('bookingContext', JSON.stringify(ctx));
+      const updated = Array.from(new Set([...booked, state.slot]));
+      cacheBookedSlots(state.stationId, state.date, updated);
+
+      window.location.href = 'payment.html';
+    }
+
+    loadStations();
+    generateSlots();
+    updateSummary();
+
+    // Auto-refresh slots every 30s
+    setInterval(async () => {
+      if (state.stationId) {
+        await generateSlots();
+      }
+      const now = new Date();
+      const clockEl = document.getElementById('slot-clock');
+      const todayStr = now.toISOString().split('T')[0];
+      if (clockEl && state.date === todayStr) {
+        const fmt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        clockEl.textContent = `Current time: ${fmt} · Showing future slots only`;
+      }
+    }, 30000);
+
+    // Listen for storage changes from other tabs
+    window.addEventListener('storage', (e) => {
+      const sid = state.stationId;
+      const date = state.date;
+      if (sid && date) {
+        const key = getBookedSlotsKey(sid, date);
+        if (e.key === key) {
+          const TIMES = ['06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00',
+            '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+          const booked = e.newValue ? JSON.parse(e.newValue) : [];
+          renderSlots(TIMES, booked, sid, date);
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
