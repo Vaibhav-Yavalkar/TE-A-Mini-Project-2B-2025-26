@@ -1,0 +1,75 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+
+# Virtual environments
+venv/
+myenv/
+.venv/
+
+# ============================================================
+# Environment & Secrets
+# ============================================================
+.env
+.env*
+.env.local
+*.key
+
+# ============================================================
+# Databases
+# ============================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================
+# Runtime / Generated Files
+# ============================================================
+
+# Uploads
+uploads/
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.pdf
+
+# Temp & reports
+temp/
+backend/temp/
+backend/verification_reports/*.json
+
+# KYC (runtime generated)
+backend/kyc_database/
+backend/kyc_database/*.json
+
+# ============================================================
+# Frontend
+# ============================================================
+node_modules/
+.next/
+
+# Keep frontend configs
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+
+# ============================================================
+# Shell Scripts (optional — remove if you use them)
+# ============================================================
+*.sh
+
+# ============================================================
+# IDEs & OS
+# ============================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
