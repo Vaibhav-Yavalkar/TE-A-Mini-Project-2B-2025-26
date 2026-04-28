@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-04-01T10:24:52.485919",
+  "gestures": [
+    "Goodbye",
+    "Open Youtube",
+    "Open github",
+    "hello",
+    "namaste",
+    "nice",
+    "open twitter",
+    "open_google",
+    "stop"
+  ],
+  "total_samples": 260,
+  "n_features": 137,
+  "model_type": "RandomForestClassifier",
+  "parameters": {
+    "n_estimators": 400,
+    "max_depth": 30,
+    "min_samples_split": 5,
+    "min_samples_leaf": 2
+  }
+}
