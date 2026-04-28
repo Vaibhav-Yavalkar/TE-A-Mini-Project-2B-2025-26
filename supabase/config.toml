@@ -1,0 +1,10 @@
+project_id = "ohaoktvyymwpyqpvzvnl"
+
+[functions.get-routes]
+verify_jwt = false
+
+[functions.geocode]
+verify_jwt = false
+
+[functions.accidents]
+verify_jwt = false
