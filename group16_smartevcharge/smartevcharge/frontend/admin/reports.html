@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEVCharge Admin — Reports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#09090f;--bg2:#10101a;--card:#15151f;--card2:#1a1a28;--accent:#a855f7;--accent2:#7c3aed;--blue:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--text:#f1f0f7;--text2:#9090b0;--muted:#5a5a72;--border:rgba(168,85,247,0.14);--border2:rgba(168,85,247,0.25);--sidebar:220px;--glow:0 0 24px rgba(168,85,247,0.25);}
+    *{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}h1,h2,h3{font-family:'Rajdhani',sans-serif;}a{text-decoration:none;color:inherit;}
+    .sidebar{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;}
+    .sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+    .logo-txt{font-size:19px;color:var(--accent);letter-spacing:2px;display:flex;align-items:center;gap:8px;}
+    .logo-sub{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:2px;}
+    .sidebar-admin{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+    .admin-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+    .admin-name{font-size:13px;font-weight:600;}.admin-role{font-size:10px;color:var(--accent);display:flex;align-items:center;gap:4px;}
+    .admin-role::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);}
+    .nav{flex:1;padding:10px 0;overflow-y:auto;}.nav-sec{padding:8px 18px 4px;font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;color:var(--text2);font-size:13px;font-weight:500;transition:.18s;border-left:3px solid transparent;}
+    .nav-item:hover{color:var(--text);background:rgba(168,85,247,0.06);}
+    .nav-item.active{color:var(--accent);background:rgba(168,85,247,0.1);border-left-color:var(--accent);}
+    .nav-item i{width:16px;text-align:center;font-size:13px;}
+    .sidebar-bottom{padding:14px 18px;border-top:1px solid var(--border);}
+    .btn-logout{width:100%;padding:9px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:8px;color:var(--red);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+    .btn-logout:hover{background:rgba(239,68,68,0.2);}
+    .main{margin-left:var(--sidebar);display:flex;flex-direction:column;min-height:100vh;flex:1;}
+    .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+    .topbar-left h3{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;}
+    .topbar-left p{font-size:11px;color:var(--text2);margin-top:2px;}
+    .content{padding:24px 28px;}
+    .report-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+    .rcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:.2s;}
+    .rcard:hover{border-color:var(--accent);}
+    .rcard-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;}
+    .rcard-icon.purple{background:rgba(168,85,247,0.12);color:var(--accent);}
+    .rcard-icon.green{background:rgba(16,185,129,0.12);color:var(--green);}
+    .rcard-icon.blue{background:rgba(59,130,246,0.12);color:var(--blue);}
+    .rcard-icon.orange{background:rgba(245,158,11,0.12);color:var(--orange);}
+    .rcard h4{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;}
+    .rcard p{font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.5;}
+    .btn-export{width:100%;padding:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:9px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .btn-export:hover{box-shadow:var(--glow);}
+    .toast{position:fixed;bottom:24px;right:24px;background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:13px 18px;display:flex;align-items:center;gap:10px;font-size:13px;z-index:9999;transform:translateX(240%);transition:.35s cubic-bezier(.34,1.56,.64,1);}
+    .toast.show{transform:translateX(0);}
+  </style>
+</head>
+<body>
+<div style="display:flex;min-height:100vh;">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-txt"><i class="fas fa-bolt"></i> SmartEV</div><div class="logo-sub">Admin Panel</div></div>
+    <div class="sidebar-admin">
+      <div class="admin-avatar" id="admin-avatar">A</div>
+      <div><div class="admin-name" id="admin-name">Admin</div><div class="admin-role">Administrator</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-sec">Overview</div>
+      <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a class="nav-item" href="bookings.html"><i class="fas fa-calendar-alt"></i> Bookings</a>
+      <div class="nav-sec">Management</div>
+      <a class="nav-item" href="stations.html"><i class="fas fa-charging-station"></i> Stations</a>
+      <a class="nav-item" href="users.html"><i class="fas fa-users"></i> Users</a>
+      <a class="nav-item" href="revenue.html"><i class="fas fa-chart-line"></i> Revenue</a>
+      <div class="nav-sec">System</div>
+      <a class="nav-item active" href="reports.html"><i class="fas fa-file-export"></i> Reports</a>
+      <a class="nav-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><div class="topbar-left"><h3>Reports & Exports</h3><p>Download CSV reports for analysis</p></div></div>
+    <div class="content">
+      <div class="report-grid">
+        <div class="rcard">
+          <div class="rcard-icon purple"><i class="fas fa-calendar-alt"></i></div>
+          <h4>Bookings Report</h4>
+          <p>Full export of all bookings including station, user, time, duration, amount, and status.</p>
+          <button class="btn-export" onclick="exportReport('bookings')"><i class="fas fa-file-csv"></i> Export Bookings CSV</button>
+        </div>
+        <div class="rcard">
+          <div class="rcard-icon green"><i class="fas fa-indian-rupee-sign"></i></div>
+          <h4>Revenue Report</h4>
+          <p>Detailed payment history with transaction IDs, methods, amounts, and refund status.</p>
+          <button class="btn-export" onclick="exportReport('payments')"><i class="fas fa-file-csv"></i> Export Payments CSV</button>
+        </div>
+        <div class="rcard">
+          <div class="rcard-icon blue"><i class="fas fa-users"></i></div>
+          <h4>Users Report</h4>
+          <p>All registered users with contact info, join date, and account status.</p>
+          <button class="btn-export" onclick="exportReport('users')"><i class="fas fa-file-csv"></i> Export Users CSV</button>
+        </div>
+        <div class="rcard">
+          <div class="rcard-icon orange"><i class="fas fa-charging-station"></i></div>
+          <h4>Stations Report</h4>
+          <p>Station inventory with location coordinates, slot counts, pricing, and status.</p>
+          <button class="btn-export" onclick="exportReport('stations')"><i class="fas fa-file-csv"></i> Export Stations CSV</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="toast-msg"></span></div>
+
+<script src="/shared/api.js"></script>
+<script>
+  const adminToken = localStorage.getItem('adminToken');
+  const adminUser = JSON.parse(localStorage.getItem('adminUser') || '{}');
+  if (!adminToken || adminUser.role !== 'admin') window.location.href = 'login.html';
+  document.getElementById('admin-name').textContent = adminUser.name || 'Admin';
+  document.getElementById('admin-avatar').textContent = (adminUser.name || 'A').charAt(0).toUpperCase();
+  document.getElementById('logout-btn').addEventListener('click', () => { localStorage.removeItem('adminToken'); localStorage.removeItem('adminUser'); window.location.href='login.html'; });
+
+  function adminApiCall(ep, opts = {}) {
+    return fetch('http://localhost:3000/api' + ep, { ...opts, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken, ...opts.headers } }).then(r => r.json());
+  }
+
+  function jsonToCSV(arr, cols) {
+    if (!arr.length) return '';
+    const header = cols.map(c => c.label).join(',');
+    const rows = arr.map(item => cols.map(c => {
+      let val = c.path.split('.').reduce((o, k) => (o || {})[k], item);
+      if (val === null || val === undefined) val = '';
+      val = String(val).replace(/"/g, '""');
+      return `"${val}"`;
+    }).join(','));
+    return [header, ...rows].join('\n');
+  }
+
+  function downloadCSV(csv, filename) {
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '-' + new Date().toISOString().split('T')[0] + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  async function exportReport(type) {
+    showToast('Preparing ' + type + ' export…');
+    try {
+      if (type === 'bookings') {
+        const d = await adminApiCall('/bookings');
+        const csv = jsonToCSV(d.bookings || [], [
+          { label: 'ID', path: '_id' },
+          { label: 'User', path: 'user.name' },
+          { label: 'User Email', path: 'user.email' },
+          { label: 'Station', path: 'station.name' },
+          { label: 'Start Time', path: 'startTime' },
+          { label: 'Duration (hrs)', path: 'duration' },
+          { label: 'Charger', path: 'chargerType' },
+          { label: 'Amount (₹)', path: 'totalAmount' },
+          { label: 'Status', path: 'status' }
+        ]);
+        downloadCSV(csv, 'smartev-bookings');
+      } else if (type === 'payments') {
+        const d = await adminApiCall('/payments');
+        const csv = jsonToCSV(d.payments || [], [
+          { label: 'Transaction ID', path: 'transactionId' },
+          { label: 'User', path: 'user.name' },
+          { label: 'Date', path: 'createdAt' },
+          { label: 'Method', path: 'paymentMethod' },
+          { label: 'Amount (₹)', path: 'amount' },
+          { label: 'Status', path: 'status' }
+        ]);
+        downloadCSV(csv, 'smartev-payments');
+      } else if (type === 'users') {
+        const d = await adminApiCall('/auth/users');
+        const csv = jsonToCSV(d.users || [], [
+          { label: 'ID', path: '_id' },
+          { label: 'Name', path: 'name' },
+          { label: 'Email', path: 'email' },
+          { label: 'Phone', path: 'phone' },
+          { label: 'Role', path: 'role' },
+          { label: 'Active', path: 'isActive' },
+          { label: 'Joined', path: 'createdAt' }
+        ]);
+        downloadCSV(csv, 'smartev-users');
+      } else if (type === 'stations') {
+        const d = await adminApiCall('/stations');
+        const csv = jsonToCSV(d.stations || [], [
+          { label: 'ID', path: '_id' },
+          { label: 'Name', path: 'name' },
+          { label: 'Address', path: 'address' },
+          { label: 'Latitude', path: 'latitude' },
+          { label: 'Longitude', path: 'longitude' },
+          { label: 'Total Slots', path: 'totalSlots' },
+          { label: 'Available Slots', path: 'availableSlots' },
+          { label: 'Price/Hr', path: 'pricePerHour' },
+          { label: 'Speed', path: 'chargingSpeed' },
+          { label: 'Status', path: 'status' }
+        ]);
+        downloadCSV(csv, 'smartev-stations');
+      }
+      showToast('CSV downloaded!', 'success');
+    } catch(e) { showToast('Export failed: ' + e.message, 'error'); }
+  }
+</script>
+</body>
+</html>
